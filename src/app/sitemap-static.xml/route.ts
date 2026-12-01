@@ -13,6 +13,8 @@ export function GET() {
     { loc: `${BASE}/accessibility`, priority: '0.3', changefreq: 'yearly' },
     { loc: `${BASE}/privacy`, priority: '0.2', changefreq: 'yearly' },
     { loc: `${BASE}/terms`, priority: '0.2', changefreq: 'yearly' },
+    { loc: `${BASE}/disclosure`, priority: '0.2', changefreq: 'yearly' },
+    { loc: `${BASE}/cookies`, priority: '0.2', changefreq: 'yearly' },
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
