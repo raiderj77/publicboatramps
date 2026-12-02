@@ -57,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${playfair.variable} ${lora.variable}`}>
       <head>
         <meta name="msvalidate.01" content="C4C9B6256BDEDED169E4DE01CA953390" />
+        <script defer src="https://yfd-umami.vercel.app/script.js" data-website-id="0821ea80-be10-4eaa-8347-15e9b780ebad"></script>
       </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
