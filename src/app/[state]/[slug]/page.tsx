@@ -74,12 +74,26 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   }
   const stateName = getStateName(state);
   const preview = getRampPreview(location);
+  const loc = location as Record<string, any>;
+  const where = location.city ? `${location.city}, ${stateName}` : stateName;
+  const titleParts: string[] = [];
+  if (loc.hours) titleParts.push('Hours');
+  if (loc.isFeeRequired) titleParts.push('Fees');
+  titleParts.push('Ramp Details');
+  const rampTitle = `${location.name} in ${where} | ${titleParts.join(', ')}`;
+  const descBits: string[] = [`${location.name} in ${where}.`];
+  if (loc.hours) descBits.push(`Hours: ${String(loc.hours)}.`);
+  if (loc.isFeeRequired === 'No') descBits.push('No launch fee recorded.');
+  else if (loc.isFeeRequired === 'Yes') descBits.push(Number(loc.feeAmount) > 0 ? `Launch fee $${Number(loc.feeAmount)} recorded.` : 'Launch fee recorded.');
+  if (loc.waterBodyName) descBits.push(`Access to ${String(loc.waterBodyName)}.`);
+  descBits.push('See ramp details, amenities, and parking information before your trip.');
+  const rampDescription = descBits.join(' ');
   return {
-    title: `${location.name} | Public Boat Ramp in ${stateName}`,
-    description: preview,
+    title: rampTitle,
+    description: rampDescription,
     alternates: { canonical: `https://publicboatramps.com/${state}/${slug}` },
     robots: { index: true, follow: true },
-    openGraph: { title: `${location.name} | Public Boat Ramps`, description: preview, url: `https://publicboatramps.com/${state}/${slug}` },
+    openGraph: { title: rampTitle, description: rampDescription, url: `https://publicboatramps.com/${state}/${slug}` },
   };
 }
 
