@@ -11,6 +11,18 @@ import { getRetiredRamp, retiredRamps } from '@/lib/retired-ramps';
 
 export const revalidate = 86400;
 
+const longPointPark = {
+  source: 'https://www.brevardfl.gov/ParksAndRecreation/Campgrounds/LongPointPark',
+  checked: 'December 7, 2026',
+  fee: '$6.02',
+  overnight: 'No overnight trailer parking in the ramp lot.',
+  status: 'Confirm ramp and dock access before towing: Brevard County South Area Parks Operations at 321-255-4400.',
+} as const;
+
+function getLongPointPark(state: string, slug: string) {
+  return state === 'florida' && slug === 'long-point-park-campground-melbourne-beach' ? longPointPark : null;
+}
+
 const stateList = [
   { name: 'Alabama', slug: 'alabama' }, { name: 'Alaska', slug: 'alaska' },
   { name: 'Arizona', slug: 'arizona' }, { name: 'Arkansas', slug: 'arkansas' },
@@ -73,7 +85,7 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
     };
   }
   const stateName = getStateName(state);
-  const preview = getRampPreview(location);
+  const park = getLongPointPark(state, slug);
   const loc = location as Record<string, any>;
   const where = location.city ? `${location.city}, ${stateName}` : stateName;
   const titleParts: string[] = [];
@@ -83,7 +95,8 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const rampTitle = `${location.name} in ${where} | ${titleParts.join(', ')}`;
   const descBits: string[] = [`${location.name} in ${where}.`];
   if (loc.hours) descBits.push(`Hours: ${String(loc.hours)}.`);
-  if (loc.isFeeRequired === 'No') descBits.push('No launch fee recorded.');
+  if (park) descBits.push(`Brevard County posts a ${park.fee} daily launch fee. ${park.overnight}`);
+  else if (loc.isFeeRequired === 'No') descBits.push('No launch fee recorded.');
   else if (loc.isFeeRequired === 'Yes') descBits.push(Number(loc.feeAmount) > 0 ? `Launch fee $${Number(loc.feeAmount)} recorded.` : 'Launch fee recorded.');
   if (loc.waterBodyName) descBits.push(`Access to ${String(loc.waterBodyName)}.`);
   descBits.push('See ramp details, amenities, and parking information before your trip.');
@@ -376,6 +389,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
   }
 
   const loc = location as Loc;
+  const park = getLongPointPark(state, slug);
   const related = locations
     .filter((candidate) => candidate.stateSlug === state && candidate.slug !== slug && isIndexable(candidate))
     .sort((a, b) => {
@@ -395,7 +409,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
      String(loc.accessibilityLevel).includes('Moderate Level') ||
      loc.isRestroomAccessible === 'Yes');
 
-  const feeChip = loc.isFeeRequired === 'No'
+  const feeChip = park ? `${park.fee}/day county-posted launch fee` : loc.isFeeRequired === 'No'
     ? 'No launch fee recorded'
     : loc.isFeeRequired === 'Yes'
       ? (formatFeeCurrency(loc.feeAmount) && Number(loc.feeAmount) !== 0 ? `${formatFeeCurrency(loc.feeAmount)} launch fee recorded` : 'Launch fee recorded')
@@ -445,7 +459,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
   const showFee = loc.isFeeRequired === 'Yes';
   const feeRows: [string, string][] = [['Source marks fee required', 'Yes']];
   const formattedFeeAmount = formatFeeCurrency(loc.feeAmount);
-  if (formattedFeeAmount && Number(loc.feeAmount) !== 0) feeRows.push(['Recorded amount', formattedFeeAmount]);
+  if (formattedFeeAmount && Number(loc.feeAmount) !== 0) feeRows.push([park ? 'Historical FWC amount (not the posted rate)' : 'Recorded amount', formattedFeeAmount]);
   if (val(loc.feeCollectionType)) feeRows.push(['Recorded collection method', String(loc.feeCollectionType)]);
 
   // ── Section 7: Administrative ─────────────────────────────────────────────
@@ -477,7 +491,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
     '@type': 'Place',
     additionalType: 'https://www.wikidata.org/wiki/Q1361425',
     name: location.name,
-    description: getRampPreview(location),
+    description: park ? `Brevard County posts a ${park.fee} daily launch fee. ${park.overnight}` : getRampPreview(location),
     address: addressObj,
   };
   if (source.allowsCoordinateDirections) {
@@ -533,11 +547,22 @@ export default async function LocationPage({ params }: { params: Promise<{ state
       <section style={{ padding: '3rem 1.5rem 4rem' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
 
+          {park && (
+            <div style={dividerSection}>
+              <h2 style={sectionH2}>Launch fee and trailer parking</h2>
+              <p><strong>{park.fee} daily launch fee</strong>, as posted by Brevard County. The county lists a separate parking pass.</p>
+              <p><strong>{park.overnight}</strong> The designated lot is for day use only; boats and vehicles cannot be left overnight either.</p>
+              <p>{park.status} <a href="tel:+13212554400">Call Parks Operations</a>.</p>
+              <p><a href={park.source}>Brevard County fees and ramp rules</a> (checked {park.checked}).</p>
+            </div>
+          )}
           {/* SECTION 3: About */}
           <div style={{ marginBottom: '3rem' }}>
             <h2 style={sectionH2}>About This Ramp</h2>
             <p style={{ lineHeight: 1.9, color: 'var(--text)', fontSize: '1.05rem' }}>
-              {val(location.description)
+              {park
+                ? 'The Florida Fish and Wildlife Conservation Commission inventory lists one concrete lane on the Indian River Lagoon.'
+                : val(location.description)
                 ? String(location.description)
                 : `${location.name} is a public boat-launch record located in ${location.city ? `${location.city}, ` : ''}${location.state}. Review the source fields below and verify current access with the managing agency.`
               }
