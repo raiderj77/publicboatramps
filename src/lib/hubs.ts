@@ -2,8 +2,8 @@ import locations from '@/data/locations';
 import { isIndexable } from '@/lib/quality-gate';
 import type { RampRow } from '@/components/StateRampListing';
 
-// Only counties with at least 10 and cities with at least 8 indexable ramps get hubs.
-export const COUNTY_FLOOR = 10;
+// Every county with at least 1 indexable ramp gets a hub (Jason ruling 2026-12-07); cities need at least 8.
+export const COUNTY_FLOOR = 1;
 export const CITY_FLOOR = 8;
 export const slugify = (value: string): string => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 type CityLink = { name: string; citySlug: string; count: number };

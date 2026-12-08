@@ -452,11 +452,11 @@ test('the public footer does not cross-link to MindCheck Tools', () => {
 
 test('county and city hubs meet the publication floors', () => {
   const source = read('src/lib/hubs.ts');
-  assert.match(source, /COUNTY_FLOOR = 10/);
+  assert.match(source, /COUNTY_FLOOR = 1/);
   assert.match(source, /CITY_FLOOR = 8/);
   const indexed = JSON.parse(read('src/data/locations.json')).filter(isIndexableRecord);
   const slugify = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  for (const [field, floor, expected] of [['county', 10, 59], ['city', 8, 105]]) {
+  for (const [field, floor, expected] of [['county', 1, 76], ['city', 8, 105]]) {
     const groups = new Map();
     for (const ramp of indexed) {
       if (!ramp[field]?.trim()) continue;

@@ -74,7 +74,7 @@ test('hub exports match gated records and every cross-link resolves', () => {
   const locations = JSON.parse(readFileSync(new URL('../src/data/locations.json', import.meta.url)));
   const gate = load('src/lib/quality-gate.ts');
   const hubs = load('src/lib/hubs.ts', { '@/data/locations': { default: locations, __esModule: true }, '@/lib/quality-gate': gate });
-  assert.equal(hubs.countyHubs.length, 59);
+  assert.equal(hubs.countyHubs.length, 76);
   assert.equal(hubs.cityHubs.length, 105);
   for (const h of [...hubs.countyHubs, ...hubs.cityHubs]) {
     assert.equal(h.rampCount, h.ramps.length);
