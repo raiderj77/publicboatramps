@@ -260,6 +260,9 @@ const dlRow: CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'flex-start',
+  flexWrap: 'wrap',
+  columnGap: '0.5rem',
+  overflowWrap: 'anywhere',
   padding: '0.55rem 0',
   borderBottom: '1px solid rgba(10,22,40,0.06)',
 };
@@ -267,8 +270,8 @@ const dlRow: CSSProperties = {
 const dtStyle: CSSProperties = {
   color: '#667',
   fontSize: '0.875rem',
-  paddingRight: '1rem',
-  flexShrink: 0,
+  minWidth: 0,
+  maxWidth: '100%',
 };
 
 const ddStyle: CSSProperties = {
@@ -277,6 +280,9 @@ const ddStyle: CSSProperties = {
   fontSize: '0.875rem',
   margin: 0,
   textAlign: 'right',
+  marginInlineStart: 'auto',
+  minWidth: 0,
+  maxWidth: '100%',
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -521,7 +527,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
         <section style={{ background: 'var(--navy)', borderBottom: '2px solid var(--gold)' }}>
           <div className="container" style={{ padding: '0.875rem 1.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
             {quickFacts.map(({ label, icon }) => (
-              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '2rem', padding: '0.35rem 0.85rem', fontSize: '0.825rem', color: 'var(--cream)', whiteSpace: 'nowrap' }}>
+              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '2rem', padding: '0.35rem 0.85rem', fontSize: '0.825rem', color: 'var(--cream)', maxWidth: '100%', overflowWrap: 'anywhere' }}>
                 <span aria-hidden>{icon}</span>{label}
               </span>
             ))}
@@ -548,7 +554,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
           {showDetails && (
             <div style={dividerSection}>
               <h2 style={sectionH2}>Ramp Details</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: showBothColumns ? 'repeat(2, 1fr)' : '1fr', gap: '2.5rem' }}>
+              <div className={showBothColumns ? 'ramp-detail-columns' : undefined}>
                 {leftRows.length > 0 && (
                   <div>
                     <p style={colHead}>Ramp &amp; Launch</p>
@@ -597,7 +603,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
           {/* SECTION 6: Water & Location */}
           <div style={dividerSection}>
             <h2 style={sectionH2}>Water &amp; Location</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '2rem', alignItems: 'start' }}>
+            <div className="ramp-location-columns">
               <dl style={{ margin: 0 }}>
                 {val(loc.waterBodyName) && (
                   <div style={dlRow}><dt style={dtStyle}>Water Body</dt><dd style={ddStyle}>{String(loc.waterBodyName)}</dd></div>
@@ -626,7 +632,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
                 </div>
               </dl>
               {source.allowsCoordinateDirections ? (
-                <div style={{ background: 'var(--navy-mid)', borderRadius: 'var(--radius)', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', minWidth: '170px', textAlign: 'center' }}>
+                <div style={{ background: 'var(--navy-mid)', borderRadius: 'var(--radius)', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', maxWidth: '230px', textAlign: 'center' }}>
                   <span aria-hidden style={{ fontSize: '2rem' }}>🗺️</span>
                   <p style={{ color: '#c5d1df', fontSize: '0.8rem', lineHeight: 1.5, margin: 0 }}>Open the source coordinates in your mapping app</p>
                   <a
@@ -640,7 +646,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
                   </a>
                 </div>
               ) : (
-                <div style={{ background: 'var(--navy-mid)', borderRadius: 'var(--radius)', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', minWidth: '190px', maxWidth: '230px', textAlign: 'center' }}>
+                <div style={{ background: 'var(--navy-mid)', borderRadius: 'var(--radius)', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', maxWidth: '230px', textAlign: 'center' }}>
                   <span aria-hidden style={{ fontSize: '2rem' }}>ℹ️</span>
                   <p style={{ color: '#c5d1df', fontSize: '0.8rem', lineHeight: 1.5, margin: 0 }}>FWC inventory coordinates are source-reference fields and are not provided for navigation.</p>
                   <a

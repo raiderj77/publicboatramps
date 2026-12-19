@@ -19,9 +19,20 @@ const cardStyle = {
   gap: '0.75rem',
 };
 
+function partnerEmail(plan: 'County Partner' | 'Regional Partner' | 'Not sure') {
+  const subject = encodeURIComponent('Public Boat Ramps Founding Partner: ' + plan);
+  const body = encodeURIComponent([
+    'Plan: ' + plan,
+    'Business name:',
+    'Website:',
+    'Phone:',
+    'Service category:',
+    'Florida county or counties requested:',
+  ].join('\r\n'));
+  return `mailto:contact@publicboatramps.com?subject=${subject}&body=${body}`;
+}
+
 export default function AdvertisePage() {
-  const emailHref =
-    'mailto:contact@publicboatramps.com?subject=Public%20Boat%20Ramps%20Founding%20Partner&body=Business%20name%3A%0AWebsite%3A%0APhone%3A%0AService%20category%3A%0ACities%20or%20counties%20served%3A%0A';
 
   return (
     <article style={{ maxWidth: '1040px', margin: '0 auto', padding: '4rem 1.5rem 5rem', lineHeight: 1.75 }}>
@@ -57,23 +68,39 @@ export default function AdvertisePage() {
             <p className="section-label">County Partner</p>
             <h3 style={{ margin: 0, color: 'var(--navy)', fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>$29 per month</h3>
             <p style={{ margin: 0, color: '#556' }}>
-              A labeled sponsored card on matching ramp pages in one county, subject to category relevance and
-              manual approval.
+              A labeled sponsored card in Nearby Marine Services on matching ramp pages in one approved Florida county.
+              We confirm the business, category, and service area before approving the placement.
             </p>
+            <a href={partnerEmail('County Partner')} className="btn btn-gold" style={{ marginTop: 'auto' }}>
+              Ask about County Partner
+            </a>
           </div>
 
           <div style={cardStyle}>
             <p className="section-label">Regional Partner</p>
             <h3 style={{ margin: 0, color: 'var(--navy)', fontFamily: 'var(--font-display)', fontSize: '1.35rem' }}>$79 per month</h3>
             <p style={{ margin: 0, color: '#556' }}>
-              Priority labeled placement across as many as five approved counties for one business and service
-              category.
+              Priority within Nearby Marine Services on matching ramp pages across two to five approved Florida
+              counties for one business and service category. It does not affect the order of ramp listings.
             </p>
+            <a href={partnerEmail('Regional Partner')} className="btn btn-gold" style={{ marginTop: 'auto' }}>
+              Ask about Regional Partner
+            </a>
           </div>
         </div>
       </section>
 
-      <section style={{ marginTop: '3rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+      <section aria-labelledby="placement-example" style={{ marginTop: '3rem', maxWidth: '640px' }}>
+        <h2 id="placement-example" className="section-title">What a placement looks like</h2>
+        <p>Example only. This is not an active ad or an actual business.</p>
+        <div style={{ ...cardStyle, background: 'var(--cream)' }}>
+          <p className="section-label" style={{ margin: 0 }}>Paid Advertisement · Boat repair</p>
+          <h3 style={{ margin: 0 }}>Your business name</h3>
+          <p style={{ margin: 0 }}>A short description of your services, with a link to your business and a phone number if supplied.</p>
+        </div>
+      </section>
+
+      <section style={{ marginTop: '3rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem' }}>
         <div>
           <h2 style={{ color: 'var(--navy)', fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>
             Eligible businesses
@@ -120,7 +147,7 @@ export default function AdvertisePage() {
           Include your business name, website, phone number, service category, and the Florida cities or counties
           you serve. No payment is requested until the placement details are confirmed in writing.
         </p>
-        <a href={emailHref} className="btn btn-gold">
+        <a href={partnerEmail('Not sure')} className="btn btn-gold">
           Email Partner Request
         </a>
       </section>

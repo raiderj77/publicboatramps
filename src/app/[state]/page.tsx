@@ -216,6 +216,8 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
 
   const showWaterBodies = sig.waterBodyDistribution.length >= 8;
   const showTopRamps    = sig.topRamps.length >= 3;
+  const countyHubs = countyHubsForState(state);
+  const cityHubs = cityHubsForState(state);
 
   return (
     <>
@@ -249,6 +251,12 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
               ? `${sig.totalRamps.toLocaleString()} source-attributed public boat-ramp records${sig.countyCount >= 2 ? ` across ${sig.countyCount} counties` : ''}`
               : `Public boat launch facilities in ${stateName}`}
           </p>
+
+          {countyHubs.length > 0 && (
+            <a href="#browse-county" className="btn btn-outline" style={{ marginBottom: '1.5rem' }}>
+              Browse by county
+            </a>
+          )}
 
           {/* Stat row */}
           {(sig.freeCount > 0 || sig.adaCount > 0 || sig.countyCount > 0) && (
@@ -364,13 +372,9 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
                 the individual park page before you go. (<a href="https://www.floridastateparks.org/fees" target="_blank" rel="noopener noreferrer">Florida State Parks, Fees</a>)
               </li>
               <li>
-                <strong>County example, Pinellas.</strong> Pinellas County charges for boat ramp
-                parking, not launching: $6 per day at boat ramp pay stations today, rising to $12
-                per day on December 1, 2026. The Annual Boat and Beach Pass is $140 plus tax and
-                covers parking at all county park boat ramps for a year from purchase. Pay stations
-                are cashless (Visa, Mastercard, American Express), work by license plate, and need
-                your vehicle tag number; no receipt has to be displayed. Parking fees are waived
-                with a valid disabled parking permit or tag. (<a href="https://pinellas.gov/boat-ramp-parking" target="_blank" rel="noopener noreferrer">Pinellas County, Boat Ramp Parking</a>)
+                <strong>County example, Pinellas.</strong> Pinellas County lists a $12 daily boat
+                ramp parking fee, not a launch fee. See the county page for current rates, annual
+                passes, covered ramps, and any applicable exceptions. (<a href="https://pinellas.gov/boat-ramp-parking" target="_blank" rel="noopener noreferrer">Pinellas County, Boat Ramp Parking</a>)
               </li>
               <li>
                 <strong>Hours still vary by ramp.</strong> Many ramps are open 24 hours, including
@@ -539,9 +543,9 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
         </div>
       </section>
       {(['county', 'city'] as const).map(kind => {
-        const hubs = kind === 'county' ? countyHubsForState(state) : cityHubsForState(state);
+        const hubs = kind === 'county' ? countyHubs : cityHubs;
         return hubs.length > 0 && <section key={kind} style={{ padding: '3.5rem 1.5rem', background: 'var(--cream)' }}><div className="container">
-          <p className="section-label">Browse by {kind}</p><h2 className="section-title">Browse by {kind}</h2>
+          <h2 id={`browse-${kind}`} tabIndex={-1} className="section-title" style={{ scrollMarginTop: '6rem' }}>Browse by {kind}</h2>
           <div className="grid-3">{hubs.map(h => <Link className="card" style={{ padding: '1rem' }} key={h.slug} href={`/${state}/${kind}/${h.slug}`}>{h.name}{kind === 'county' ? ' County' : ''} ({h.rampCount} ramps)</Link>)}</div>
         </div></section>;
       })}
