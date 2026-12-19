@@ -28,7 +28,7 @@ function partnerEmail(plan: 'County Partner' | 'Regional Partner' | 'Not sure') 
     'Phone:',
     'Service category:',
     'Florida county or counties requested:',
-  ].join('\n'));
+  ].join('\r\n'));
   return `mailto:contact@publicboatramps.com?subject=${subject}&body=${body}`;
 }
 
