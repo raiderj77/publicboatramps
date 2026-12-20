@@ -8,6 +8,7 @@ import { FWC_ACCESS_URL, getDataSourceAttribution } from '@/lib/data-sources';
 import { serializeJsonLd } from '@/lib/json-ld';
 import { isIndexable, isTemporarilyClosed } from '@/lib/quality-gate';
 import { getRetiredRamp, retiredRamps } from '@/lib/retired-ramps';
+import { getFeeCorrection } from '@/lib/fee-corrections';
 
 export const revalidate = 86400;
 
@@ -83,7 +84,9 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const rampTitle = `${location.name} in ${where} | ${titleParts.join(', ')}`;
   const descBits: string[] = [`${location.name} in ${where}.`];
   if (loc.hours) descBits.push(`Hours: ${String(loc.hours)}.`);
-  if (loc.isFeeRequired === 'No') descBits.push('No launch fee recorded.');
+  const feeCorrection = getFeeCorrection(slug);
+  if (feeCorrection) descBits.push(feeCorrection.metaBit);
+  else if (loc.isFeeRequired === 'No') descBits.push('No launch fee recorded.');
   else if (loc.isFeeRequired === 'Yes') descBits.push(Number(loc.feeAmount) > 0 ? `Launch fee $${Number(loc.feeAmount)} recorded.` : 'Launch fee recorded.');
   if (loc.waterBodyName) descBits.push(`Access to ${String(loc.waterBodyName)}.`);
   descBits.push('See ramp details, amenities, and parking information before your trip.');
@@ -382,6 +385,10 @@ export default async function LocationPage({ params }: { params: Promise<{ state
   }
 
   const loc = location as Loc;
+  const feeCorrection = getFeeCorrection(slug);
+  const displayDescription = feeCorrection && val(location.description)
+    ? String(location.description).replace(feeCorrection.descriptionFrom, feeCorrection.descriptionTo)
+    : location.description;
   const related = locations
     .filter((candidate) => candidate.stateSlug === state && candidate.slug !== slug && isIndexable(candidate))
     .sort((a, b) => {
@@ -401,11 +408,13 @@ export default async function LocationPage({ params }: { params: Promise<{ state
      String(loc.accessibilityLevel).includes('Moderate Level') ||
      loc.isRestroomAccessible === 'Yes');
 
-  const feeChip = loc.isFeeRequired === 'No'
-    ? 'No launch fee recorded'
-    : loc.isFeeRequired === 'Yes'
-      ? (formatFeeCurrency(loc.feeAmount) && Number(loc.feeAmount) !== 0 ? `${formatFeeCurrency(loc.feeAmount)} launch fee recorded` : 'Launch fee recorded')
-      : null;
+  const feeChip = feeCorrection
+    ? feeCorrection.chip
+    : loc.isFeeRequired === 'No'
+      ? 'No launch fee recorded'
+      : loc.isFeeRequired === 'Yes'
+        ? (formatFeeCurrency(loc.feeAmount) && Number(loc.feeAmount) !== 0 ? `${formatFeeCurrency(loc.feeAmount)} launch fee recorded` : 'Launch fee recorded')
+        : null;
 
   const quickFacts: { label: string; icon: string }[] = [];
   if (val(loc.rampType)) quickFacts.push({ label: String(loc.rampType), icon: '🚤' });
@@ -449,10 +458,14 @@ export default async function LocationPage({ params }: { params: Promise<{ state
 
   // ── Section 5: Fee ────────────────────────────────────────────────────────
   const showFee = loc.isFeeRequired === 'Yes';
-  const feeRows: [string, string][] = [['Source marks fee required', 'Yes']];
-  const formattedFeeAmount = formatFeeCurrency(loc.feeAmount);
-  if (formattedFeeAmount && Number(loc.feeAmount) !== 0) feeRows.push(['Recorded amount', formattedFeeAmount]);
-  if (val(loc.feeCollectionType)) feeRows.push(['Recorded collection method', String(loc.feeCollectionType)]);
+  const feeRows: [string, string][] = feeCorrection
+    ? [...feeCorrection.feeRows]
+    : [['Source marks fee required', 'Yes']];
+  if (!feeCorrection) {
+    const formattedFeeAmount = formatFeeCurrency(loc.feeAmount);
+    if (formattedFeeAmount && Number(loc.feeAmount) !== 0) feeRows.push(['Recorded amount', formattedFeeAmount]);
+    if (val(loc.feeCollectionType)) feeRows.push(['Recorded collection method', String(loc.feeCollectionType)]);
+  }
 
   // ── Section 7: Administrative ─────────────────────────────────────────────
   const source = getDataSourceAttribution(loc.dataSource);
@@ -544,7 +557,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
             <h2 style={sectionH2}>About This Ramp</h2>
             <p style={{ lineHeight: 1.9, color: 'var(--text)', fontSize: '1.05rem' }}>
               {val(location.description)
-                ? String(location.description)
+                ? String(displayDescription)
                 : `${location.name} is a public boat-launch record located in ${location.city ? `${location.city}, ` : ''}${location.state}. Review the source fields below and verify current access with the managing agency.`
               }
             </p>
@@ -588,7 +601,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
           {/* SECTION 5: Fee Information */}
           {showFee && (
             <div style={dividerSection}>
-              <h2 style={sectionH2}>Recorded Fee Information</h2>
+              <h2 style={sectionH2}>{feeCorrection ? 'Fee Information' : 'Recorded Fee Information'}</h2>
               <dl style={{ margin: 0, maxWidth: '420px' }}>
                 {feeRows.map(([label, value]) => (
                   <div key={label} style={dlRow}>
@@ -597,6 +610,14 @@ export default async function LocationPage({ params }: { params: Promise<{ state
                   </div>
                 ))}
               </dl>
+              {feeCorrection && (
+                <p style={{ fontSize: '0.85rem', color: '#556', lineHeight: 1.7, marginTop: '1rem', maxWidth: '560px' }}>{feeCorrection.note}</p>
+              )}
+              {feeCorrection?.sourceUrl && (
+                <p style={{ fontSize: '0.85rem', lineHeight: 1.7, marginTop: '0.5rem' }}>
+                  <a href={feeCorrection.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--navy)', textDecoration: 'underline' }}>{feeCorrection.sourceLabel ?? 'County permit rules'}</a>
+                </p>
+              )}
             </div>
           )}
 
