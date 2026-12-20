@@ -56,6 +56,12 @@ export default async function CountyPage({ params }: Props) {
     <section style={{ padding: '3.5rem 1.5rem', background: 'var(--cream)' }}><div className="container">
       <p className="section-label">Full Directory</p><h2 className="section-title">Ramp records in {label}</h2>
       <StateRampListing ramps={hub.ramps} stateSlug={state} />
+      {state === 'florida' && slug === 'levy' && (
+        <section aria-labelledby="levy-sponsor-panel" style={{ marginTop: '3rem', background: 'var(--navy)', color: 'var(--white)', borderRadius: '12px', padding: '2.5rem 2rem', textAlign: 'center' }}>
+          <h2 id="levy-sponsor-panel" style={{ fontFamily: 'var(--font-display)', margin: '0 0 1.25rem' }}>Run a marine business in Levy County?</h2>
+          <Link href="/advertise#partner-options" className="btn btn-gold">View partner options</Link>
+        </section>
+      )}
       <LinkList title={`Cities in ${label}`} links={hub.cities.map(c => ({ href: `/${state}/city/${c.citySlug}`, name: `${c.name} (${c.count})` }))} />
       <LinkList title={`Water bodies in ${label}`} links={hub.waterBodies.map(w => ({ href: `/${state}/water-body/${w.slug}`, name: `${w.name} (${w.count})` }))} />
       <p style={{ marginTop: '2rem' }}><Link href={`/${state}`}>All {hub.state} boat ramps</Link></p>
