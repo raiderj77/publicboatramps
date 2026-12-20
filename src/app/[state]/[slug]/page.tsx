@@ -613,6 +613,11 @@ export default async function LocationPage({ params }: { params: Promise<{ state
               {feeCorrection && (
                 <p style={{ fontSize: '0.85rem', color: '#556', lineHeight: 1.7, marginTop: '1rem', maxWidth: '560px' }}>{feeCorrection.note}</p>
               )}
+              {feeCorrection?.sourceUrl && (
+                <p style={{ fontSize: '0.85rem', lineHeight: 1.7, marginTop: '0.5rem' }}>
+                  <a href={feeCorrection.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--navy)', textDecoration: 'underline' }}>{feeCorrection.sourceLabel ?? 'County permit rules'}</a>
+                </p>
+              )}
             </div>
           )}
 
