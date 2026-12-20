@@ -113,7 +113,7 @@ export default function StateRampListing({ ramps, stateSlug }: { ramps: RampRow[
               <span style={{ fontSize: '0.8rem', color: 'var(--gray)', flex: '0 1 180px' }}>
                 {[r.city, r.county].filter(Boolean).join(', ')}
               </span>
-              <span style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', flex: '0 0 auto' }}>
+              <span className="ramp-list-chips" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', flex: '0 1 auto', minWidth: 0, maxWidth: '100%' }}>
                 {r.totalLanes && r.totalLanes > 0 && (
                   <span className="chip chip-navy" style={{ fontSize: '0.72rem', padding: '0.15rem 0.5rem' }}>
                     {r.totalLanes} {r.totalLanes === 1 ? 'lane' : 'lanes'}

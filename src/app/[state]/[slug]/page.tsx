@@ -8,20 +8,9 @@ import { FWC_ACCESS_URL, getDataSourceAttribution } from '@/lib/data-sources';
 import { serializeJsonLd } from '@/lib/json-ld';
 import { isIndexable, isTemporarilyClosed } from '@/lib/quality-gate';
 import { getRetiredRamp, retiredRamps } from '@/lib/retired-ramps';
+import { getFeeCorrection } from '@/lib/fee-corrections';
 
 export const revalidate = 86400;
-
-const longPointPark = {
-  source: 'https://www.brevardfl.gov/ParksAndRecreation/Campgrounds/LongPointPark',
-  checked: 'December 7, 2026',
-  fee: '$6.02',
-  overnight: 'No overnight trailer parking in the ramp lot.',
-  status: 'Confirm ramp and dock access before towing: Brevard County South Area Parks Operations at 321-255-4400.',
-} as const;
-
-function getLongPointPark(state: string, slug: string) {
-  return state === 'florida' && slug === 'long-point-park-campground-melbourne-beach' ? longPointPark : null;
-}
 
 const stateList = [
   { name: 'Alabama', slug: 'alabama' }, { name: 'Alaska', slug: 'alaska' },
@@ -85,7 +74,7 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
     };
   }
   const stateName = getStateName(state);
-  const park = getLongPointPark(state, slug);
+  const preview = getRampPreview(location);
   const loc = location as Record<string, any>;
   const where = location.city ? `${location.city}, ${stateName}` : stateName;
   const titleParts: string[] = [];
@@ -95,7 +84,8 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const rampTitle = `${location.name} in ${where} | ${titleParts.join(', ')}`;
   const descBits: string[] = [`${location.name} in ${where}.`];
   if (loc.hours) descBits.push(`Hours: ${String(loc.hours)}.`);
-  if (park) descBits.push(`Brevard County posts a ${park.fee} daily launch fee. ${park.overnight}`);
+  const feeCorrection = getFeeCorrection(slug);
+  if (feeCorrection) descBits.push(feeCorrection.metaBit);
   else if (loc.isFeeRequired === 'No') descBits.push('No launch fee recorded.');
   else if (loc.isFeeRequired === 'Yes') descBits.push(Number(loc.feeAmount) > 0 ? `Launch fee $${Number(loc.feeAmount)} recorded.` : 'Launch fee recorded.');
   if (loc.waterBodyName) descBits.push(`Access to ${String(loc.waterBodyName)}.`);
@@ -273,6 +263,9 @@ const dlRow: CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'flex-start',
+  flexWrap: 'wrap',
+  columnGap: '0.5rem',
+  overflowWrap: 'anywhere',
   padding: '0.55rem 0',
   borderBottom: '1px solid rgba(10,22,40,0.06)',
 };
@@ -280,8 +273,8 @@ const dlRow: CSSProperties = {
 const dtStyle: CSSProperties = {
   color: '#667',
   fontSize: '0.875rem',
-  paddingRight: '1rem',
-  flexShrink: 0,
+  minWidth: 0,
+  maxWidth: '100%',
 };
 
 const ddStyle: CSSProperties = {
@@ -290,6 +283,9 @@ const ddStyle: CSSProperties = {
   fontSize: '0.875rem',
   margin: 0,
   textAlign: 'right',
+  marginInlineStart: 'auto',
+  minWidth: 0,
+  maxWidth: '100%',
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -389,7 +385,10 @@ export default async function LocationPage({ params }: { params: Promise<{ state
   }
 
   const loc = location as Loc;
-  const park = getLongPointPark(state, slug);
+  const feeCorrection = getFeeCorrection(slug);
+  const displayDescription = feeCorrection && val(location.description)
+    ? String(location.description).replace(feeCorrection.descriptionFrom, feeCorrection.descriptionTo)
+    : location.description;
   const related = locations
     .filter((candidate) => candidate.stateSlug === state && candidate.slug !== slug && isIndexable(candidate))
     .sort((a, b) => {
@@ -409,11 +408,13 @@ export default async function LocationPage({ params }: { params: Promise<{ state
      String(loc.accessibilityLevel).includes('Moderate Level') ||
      loc.isRestroomAccessible === 'Yes');
 
-  const feeChip = park ? `${park.fee}/day county-posted launch fee` : loc.isFeeRequired === 'No'
-    ? 'No launch fee recorded'
-    : loc.isFeeRequired === 'Yes'
-      ? (formatFeeCurrency(loc.feeAmount) && Number(loc.feeAmount) !== 0 ? `${formatFeeCurrency(loc.feeAmount)} launch fee recorded` : 'Launch fee recorded')
-      : null;
+  const feeChip = feeCorrection
+    ? feeCorrection.chip
+    : loc.isFeeRequired === 'No'
+      ? 'No launch fee recorded'
+      : loc.isFeeRequired === 'Yes'
+        ? (formatFeeCurrency(loc.feeAmount) && Number(loc.feeAmount) !== 0 ? `${formatFeeCurrency(loc.feeAmount)} launch fee recorded` : 'Launch fee recorded')
+        : null;
 
   const quickFacts: { label: string; icon: string }[] = [];
   if (val(loc.rampType)) quickFacts.push({ label: String(loc.rampType), icon: '🚤' });
@@ -457,10 +458,14 @@ export default async function LocationPage({ params }: { params: Promise<{ state
 
   // ── Section 5: Fee ────────────────────────────────────────────────────────
   const showFee = loc.isFeeRequired === 'Yes';
-  const feeRows: [string, string][] = [['Source marks fee required', 'Yes']];
-  const formattedFeeAmount = formatFeeCurrency(loc.feeAmount);
-  if (formattedFeeAmount && Number(loc.feeAmount) !== 0) feeRows.push([park ? 'Historical FWC amount (not the posted rate)' : 'Recorded amount', formattedFeeAmount]);
-  if (val(loc.feeCollectionType)) feeRows.push(['Recorded collection method', String(loc.feeCollectionType)]);
+  const feeRows: [string, string][] = feeCorrection
+    ? [...feeCorrection.feeRows]
+    : [['Source marks fee required', 'Yes']];
+  if (!feeCorrection) {
+    const formattedFeeAmount = formatFeeCurrency(loc.feeAmount);
+    if (formattedFeeAmount && Number(loc.feeAmount) !== 0) feeRows.push(['Recorded amount', formattedFeeAmount]);
+    if (val(loc.feeCollectionType)) feeRows.push(['Recorded collection method', String(loc.feeCollectionType)]);
+  }
 
   // ── Section 7: Administrative ─────────────────────────────────────────────
   const source = getDataSourceAttribution(loc.dataSource);
@@ -491,7 +496,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
     '@type': 'Place',
     additionalType: 'https://www.wikidata.org/wiki/Q1361425',
     name: location.name,
-    description: park ? `Brevard County posts a ${park.fee} daily launch fee. ${park.overnight}` : getRampPreview(location),
+    description: getRampPreview(location),
     address: addressObj,
   };
   if (source.allowsCoordinateDirections) {
@@ -535,7 +540,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
         <section style={{ background: 'var(--navy)', borderBottom: '2px solid var(--gold)' }}>
           <div className="container" style={{ padding: '0.875rem 1.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
             {quickFacts.map(({ label, icon }) => (
-              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '2rem', padding: '0.35rem 0.85rem', fontSize: '0.825rem', color: 'var(--cream)', whiteSpace: 'nowrap' }}>
+              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '2rem', padding: '0.35rem 0.85rem', fontSize: '0.825rem', color: 'var(--cream)', maxWidth: '100%', overflowWrap: 'anywhere' }}>
                 <span aria-hidden>{icon}</span>{label}
               </span>
             ))}
@@ -547,23 +552,12 @@ export default async function LocationPage({ params }: { params: Promise<{ state
       <section style={{ padding: '3rem 1.5rem 4rem' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
 
-          {park && (
-            <div style={dividerSection}>
-              <h2 style={sectionH2}>Launch fee and trailer parking</h2>
-              <p><strong>{park.fee} daily launch fee</strong>, as posted by Brevard County. The county lists a separate parking pass.</p>
-              <p><strong>{park.overnight}</strong> The designated lot is for day use only; boats and vehicles cannot be left overnight either.</p>
-              <p>{park.status} <a href="tel:+13212554400">Call Parks Operations</a>.</p>
-              <p><a href={park.source}>Brevard County fees and ramp rules</a> (checked {park.checked}).</p>
-            </div>
-          )}
           {/* SECTION 3: About */}
           <div style={{ marginBottom: '3rem' }}>
             <h2 style={sectionH2}>About This Ramp</h2>
             <p style={{ lineHeight: 1.9, color: 'var(--text)', fontSize: '1.05rem' }}>
-              {park
-                ? 'The Florida Fish and Wildlife Conservation Commission inventory lists one concrete lane on the Indian River Lagoon.'
-                : val(location.description)
-                ? String(location.description)
+              {val(location.description)
+                ? String(displayDescription)
                 : `${location.name} is a public boat-launch record located in ${location.city ? `${location.city}, ` : ''}${location.state}. Review the source fields below and verify current access with the managing agency.`
               }
             </p>
@@ -573,7 +567,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
           {showDetails && (
             <div style={dividerSection}>
               <h2 style={sectionH2}>Ramp Details</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: showBothColumns ? 'repeat(2, 1fr)' : '1fr', gap: '2.5rem' }}>
+              <div className={showBothColumns ? 'ramp-detail-columns' : undefined}>
                 {leftRows.length > 0 && (
                   <div>
                     <p style={colHead}>Ramp &amp; Launch</p>
@@ -607,7 +601,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
           {/* SECTION 5: Fee Information */}
           {showFee && (
             <div style={dividerSection}>
-              <h2 style={sectionH2}>Recorded Fee Information</h2>
+              <h2 style={sectionH2}>{feeCorrection ? 'Fee Information' : 'Recorded Fee Information'}</h2>
               <dl style={{ margin: 0, maxWidth: '420px' }}>
                 {feeRows.map(([label, value]) => (
                   <div key={label} style={dlRow}>
@@ -616,13 +610,21 @@ export default async function LocationPage({ params }: { params: Promise<{ state
                   </div>
                 ))}
               </dl>
+              {feeCorrection && (
+                <p style={{ fontSize: '0.85rem', color: '#556', lineHeight: 1.7, marginTop: '1rem', maxWidth: '560px' }}>{feeCorrection.note}</p>
+              )}
+              {feeCorrection?.sourceUrl && (
+                <p style={{ fontSize: '0.85rem', lineHeight: 1.7, marginTop: '0.5rem' }}>
+                  <a href={feeCorrection.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--navy)', textDecoration: 'underline' }}>{feeCorrection.sourceLabel ?? 'County permit rules'}</a>
+                </p>
+              )}
             </div>
           )}
 
           {/* SECTION 6: Water & Location */}
           <div style={dividerSection}>
             <h2 style={sectionH2}>Water &amp; Location</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '2rem', alignItems: 'start' }}>
+            <div className="ramp-location-columns">
               <dl style={{ margin: 0 }}>
                 {val(loc.waterBodyName) && (
                   <div style={dlRow}><dt style={dtStyle}>Water Body</dt><dd style={ddStyle}>{String(loc.waterBodyName)}</dd></div>
@@ -651,7 +653,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
                 </div>
               </dl>
               {source.allowsCoordinateDirections ? (
-                <div style={{ background: 'var(--navy-mid)', borderRadius: 'var(--radius)', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', minWidth: '170px', textAlign: 'center' }}>
+                <div style={{ background: 'var(--navy-mid)', borderRadius: 'var(--radius)', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', maxWidth: '230px', textAlign: 'center' }}>
                   <span aria-hidden style={{ fontSize: '2rem' }}>🗺️</span>
                   <p style={{ color: '#c5d1df', fontSize: '0.8rem', lineHeight: 1.5, margin: 0 }}>Open the source coordinates in your mapping app</p>
                   <a
@@ -665,7 +667,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
                   </a>
                 </div>
               ) : (
-                <div style={{ background: 'var(--navy-mid)', borderRadius: 'var(--radius)', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', minWidth: '190px', maxWidth: '230px', textAlign: 'center' }}>
+                <div style={{ background: 'var(--navy-mid)', borderRadius: 'var(--radius)', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', maxWidth: '230px', textAlign: 'center' }}>
                   <span aria-hidden style={{ fontSize: '2rem' }}>ℹ️</span>
                   <p style={{ color: '#c5d1df', fontSize: '0.8rem', lineHeight: 1.5, margin: 0 }}>FWC inventory coordinates are source-reference fields and are not provided for navigation.</p>
                   <a
