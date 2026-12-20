@@ -55,9 +55,38 @@ const PALM_BEACH_COUNTY: FeeCorrection = {
     'Palm Beach County charges for boat-trailer parking at this ramp, not for launching: a daily boat-trailer parking permit costs $15 plus tax and an annual decal costs $50 plus tax, with daily permits sold at the parking lot kiosk.',
 };
 
+
+// Brevard County, verified on the county Long Point Park page
+// (brevardfl.gov/ParksAndRecreation/Campgrounds/LongPointPark), checked
+// December 19, 2026: the county posts a $6.02 daily launch fee and a
+// $74.96 annual launch pass, and lists a separate parking pass at $4.81
+// per day for non-campers. The ramp lot
+// is day-use only: trailers cannot stay overnight. The FWC snapshot
+// still shows the older $3.18 figure. Nothing here states dock status;
+// the note tells readers to confirm access with the county first.
+const LONG_POINT: FeeCorrection = {
+  chip: '$6.02 daily launch fee',
+  metaBit: 'Launch fee $6.02 per day, posted by Brevard County.',
+  feeRows: [
+    ['Launch fee', '$6.02 per day'],
+    ['Annual launch pass', '$74.96'],
+    ['Parking pass (non-camper day parking)', '$4.81 per day'],
+    ['Overnight trailer parking', 'Not allowed; day-use only'],
+  ],
+  note: 'Current Brevard County posted rates, checked December 19, 2026 on the county Long Point Park page. The county charges the launch fee above and lists the parking pass separately; the FWC source record for this ramp shows an older $3.18 figure. Confirm ramp and dock access before towing with Brevard County South Area Parks Operations at 321-255-4400.',
+  sourceUrl:
+    'https://www.brevardfl.gov/ParksAndRecreation/Campgrounds/LongPointPark',
+  sourceLabel: 'Brevard County, Long Point Park fees and ramp rules',
+  descriptionFrom:
+    'The source record marks a launch fee as required ($3.18); the recorded collection method is attendant.',
+  descriptionTo:
+    'Brevard County posts a $6.02 daily launch fee at this ramp (annual launch pass $74.96) and lists a separate parking pass; the ramp lot is day-use only and trailers cannot stay overnight.',
+};
+
 export const feeCorrections: Record<string, FeeCorrection> = {
   'jim-barry-light-harbor-park-west-palm-beach': PALM_BEACH_COUNTY,
   'phil-foster-park-boat-ramp-west-palm-beach': PALM_BEACH_COUNTY,
+  'long-point-park-campground-melbourne-beach': LONG_POINT,
 };
 
 export function getFeeCorrection(slug: string): FeeCorrection | undefined {
