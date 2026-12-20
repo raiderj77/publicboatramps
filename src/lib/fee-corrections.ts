@@ -60,8 +60,7 @@ const PALM_BEACH_COUNTY: FeeCorrection = {
 // (brevardfl.gov/ParksAndRecreation/Campgrounds/LongPointPark), checked
 // December 19, 2026: the county posts a $6.02 daily launch fee and a
 // $74.96 annual launch pass, and lists a separate parking pass at $4.81
-// per day for non-campers. The county November 19, 2025 reopening notice
-// adds that launch access is free to registered campers. The ramp lot
+// per day for non-campers. The ramp lot
 // is day-use only: trailers cannot stay overnight. The FWC snapshot
 // still shows the older $3.18 figure. Nothing here states dock status;
 // the note tells readers to confirm access with the county first.
@@ -72,7 +71,6 @@ const LONG_POINT: FeeCorrection = {
     ['Launch fee', '$6.02 per day'],
     ['Annual launch pass', '$74.96'],
     ['Parking pass (non-camper day parking)', '$4.81 per day'],
-    ['Launch fee, registered campers', 'Free'],
     ['Overnight trailer parking', 'Not allowed; day-use only'],
   ],
   note: 'Current Brevard County posted rates, checked December 19, 2026 on the county Long Point Park page. The county charges the launch fee above and lists the parking pass separately; the FWC source record for this ramp shows an older $3.18 figure. Confirm ramp and dock access before towing with Brevard County South Area Parks Operations at 321-255-4400.',
