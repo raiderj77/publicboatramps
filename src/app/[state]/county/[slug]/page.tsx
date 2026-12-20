@@ -58,7 +58,7 @@ export default async function CountyPage({ params }: Props) {
       <StateRampListing ramps={hub.ramps} stateSlug={state} />
       {state === 'florida' && slug === 'levy' && (
         <section aria-labelledby="levy-sponsor-panel" style={{ marginTop: '3rem', background: 'var(--navy)', color: 'var(--white)', borderRadius: '12px', padding: '2.5rem 2rem', textAlign: 'center' }}>
-          <h2 id="levy-sponsor-panel" style={{ fontFamily: 'var(--font-display)', margin: '0 0 1.25rem' }}>Run a marine business in Levy County?</h2>
+          <h2 id="levy-sponsor-panel" style={{ fontFamily: 'var(--font-display)', margin: '0 0 1.25rem', color: 'var(--white)' }}>Run a marine business in Levy County?</h2>
           <Link href="/advertise#partner-options" className="btn btn-gold">View partner options</Link>
         </section>
       )}
