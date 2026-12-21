@@ -52,7 +52,7 @@ export default function Home() {
       }) }} />
 
       {/* ── Hero ── */}
-      <section style={{ position: 'relative', background: 'linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%)', overflow: 'hidden', padding: '6rem 1.5rem 7rem' }}>
+      <section className="home-hero" style={{ position: 'relative', background: 'linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%)', overflow: 'hidden', padding: '6rem 1.5rem 7rem' }}>
         {/* Decorative circles */}
         <div aria-hidden style={{ position: 'absolute', top: '-80px', right: '-80px', width: '400px', height: '400px', borderRadius: '50%', background: 'rgba(201,168,76,0.06)', pointerEvents: 'none' }} />
         <div aria-hidden style={{ position: 'absolute', bottom: '-60px', left: '-60px', width: '300px', height: '300px', borderRadius: '50%', background: 'rgba(26,92,138,0.15)', pointerEvents: 'none' }} />
@@ -66,7 +66,7 @@ export default function Home() {
           <p className="anim-fade-up anim-delay-2" style={{ fontSize: '1.15rem', color: '#9ab8cf', marginBottom: '2.5rem', maxWidth: '520px', margin: '0 auto 2.5rem' }}>
             Compare source-attributed launch records, recorded facility details, fee status, and source limitations.
           </p>
-          <form action="/find" method="get" className="anim-fade-up anim-delay-3" style={{ maxWidth: '720px', margin: '0 auto', display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <form action="/find" method="get" className="anim-fade-up anim-delay-3 home-search" style={{ maxWidth: '720px', margin: '0 auto', display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <label htmlFor="home-ramp-search" style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
               Search by city, county, ZIP code, water body, or ramp name
             </label>
@@ -149,6 +149,9 @@ export default function Home() {
                       {getRampPreview(ramp)}
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                      {ramp.isFeeRequired === 'No' && <span className="chip chip-navy">No launch fee recorded</span>}
+                      {ramp.isFeeRequired === 'Yes' && <span className="chip chip-navy">Fee recorded</span>}
+                      {ramp.hours && <span className="chip" style={{ whiteSpace: 'normal' }}>{String(ramp.hours)}</span>}
                       {ramp.amenities.slice(0, 3).map((a: string) => <span key={a} className="chip">{a}</span>)}
                     </div>
                   </div>

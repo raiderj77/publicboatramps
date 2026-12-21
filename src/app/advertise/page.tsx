@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 
 const cardStyle = {
   border: '1px solid rgba(10,22,40,0.12)',
-  borderRadius: 'var(--radius)',
+  borderRadius: '16px',
+  boxShadow: '0 2px 16px rgba(10,22,40,0.08)',
   background: 'white',
   padding: '1.5rem',
   display: 'flex',
