@@ -50,7 +50,7 @@ export default function StateRampListing({ ramps, stateSlug }: { ramps: RampRow[
   return (
     <div>
       {/* Filter bar */}
-      <div style={{
+      <div className="listing-filter" style={{
         display: 'flex', flexWrap: 'wrap', gap: '0.75rem',
         marginBottom: '1.5rem', alignItems: 'center',
       }}>
@@ -88,13 +88,17 @@ export default function StateRampListing({ ramps, stateSlug }: { ramps: RampRow[
 
       {/* Ramp rows */}
       {pageRamps.length === 0 ? (
-        <p style={{ color: 'var(--gray)', padding: '2rem 0', textAlign: 'center' }}>No ramps match your filters.</p>
+        <div className="empty-state">
+          <h3 style={{ color: 'var(--navy)' }}>No ramps match your filters</h3>
+          <p>Try a broader name or city, or clear a filter to see more records.</p>
+        </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {pageRamps.map(r => (
             <Link
               key={r.slug}
               href={`/${stateSlug}/${r.slug}`}
+              className="listing-row"
               style={{
                 display: 'flex', flexWrap: 'wrap', alignItems: 'center',
                 gap: '0.5rem', padding: '0.75rem 1rem',
@@ -142,11 +146,12 @@ export default function StateRampListing({ ramps, stateSlug }: { ramps: RampRow[
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div style={{
+        <div className="pager" style={{
           display: 'flex', justifyContent: 'center', alignItems: 'center',
           gap: '0.75rem', marginTop: '1.5rem',
         }}>
           <button
+            className="pager-btn"
             onClick={() => setPage(p => Math.max(0, p - 1))}
             disabled={page === 0}
             style={{
@@ -157,10 +162,11 @@ export default function StateRampListing({ ramps, stateSlug }: { ramps: RampRow[
           >
             Previous
           </button>
-          <span style={{ fontSize: '0.875rem', color: 'var(--gray)' }}>
+          <span className="pager-status" style={{ fontSize: '0.875rem', color: 'var(--gray)' }}>
             Page {page + 1} of {totalPages}
           </span>
           <button
+            className="pager-btn"
             onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
             disabled={page >= totalPages - 1}
             style={{

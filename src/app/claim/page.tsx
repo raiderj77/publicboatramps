@@ -10,6 +10,6 @@ export default function ClaimPage() {
     <p>A claimed profile is the free <Link href="/advertise">Basic profile</Link>, confirmed as run by your business.</p>
     <ol><li>Send your claim using the form below.</li><li>Click the email verification link within 48 hours.</li><li>After manual review approves your claim, your profile shows a Claimed badge.</li></ol>
     <p>No password is needed. Your email is never displayed publicly. Claiming never changes ramp data or rankings. Paid County and Regional tiers are unchanged.</p>
-    <section style={{ marginTop: '2rem' }}><h2 className="section-title">Send your claim</h2><ClaimForm /></section>
+    <section className="form-panel" style={{ marginTop: '2rem' }}><h2 className="section-title">Send your claim</h2><ClaimForm /></section>
   </div>;
 }

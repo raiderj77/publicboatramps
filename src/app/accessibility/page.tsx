@@ -10,7 +10,7 @@ const heading = { fontSize: '1.3rem', marginTop: '2rem', marginBottom: '0.5rem',
 
 export default function AccessibilityPage() {
   return (
-    <article style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: 1.8 }}>
+    <article className="prose-page" style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: 1.8 }}>
       <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--navy)' }}>Accessibility</h1>
       <p><strong>Last updated: July 13, 2026</strong></p>
 

@@ -257,7 +257,7 @@ export default async function WaterBodyPage(
       />
 
       {/* Hero */}
-      <section style={{
+      <section className="page-hero" style={{
         background: 'linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%)',
         padding: '4rem 1.5rem 3.5rem',
         position: 'relative',

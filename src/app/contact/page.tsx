@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <article style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: '1.8' }}>
+    <article className="prose-page" style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: '1.8' }}>
       <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--navy)' }}>
         Contact Us
       </h1>
@@ -18,14 +18,14 @@ export default function ContactPage() {
         or want to suggest a new boat ramp listing, please reach out to us.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Get in Touch
       </h2>
       <p>
         Email us at: <strong>contact@publicboatramps.com</strong>
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         What We'd Love to Hear About
       </h2>
       <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem' }}>
@@ -38,7 +38,7 @@ export default function ContactPage() {
         <li>Information about amenities or changes at known ramps</li>
       </ul>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Submitting a New Boat Ramp
       </h2>
       <p>
@@ -55,7 +55,7 @@ export default function ContactPage() {
         <li>Source of the information</li>
       </ul>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Marine Business Profiles
       </h2>
       <p>
@@ -65,7 +65,7 @@ export default function ContactPage() {
         name, website, phone number, service category, and service area.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Response Time
       </h2>
       <p>
@@ -73,7 +73,7 @@ export default function ContactPage() {
         or emergency information; contact the facility operator or appropriate public agency instead.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Privacy
       </h2>
       <p>

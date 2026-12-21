@@ -4,7 +4,7 @@ import { useState, type FormEvent, type CSSProperties } from 'react';
 import { CLAIM_CATEGORIES } from '@/data/claims';
 import ClaimManualFallback from './ClaimManualFallback';
 
-const fieldStyle: CSSProperties = { display: 'block', width: '100%', padding: '0.75rem', margin: '0.4rem 0 1.25rem', border: '1px solid #8893a2', borderRadius: 'var(--radius)', font: 'inherit' };
+const fieldStyle: CSSProperties = { display: 'block', width: '100%', padding: '0.75rem', margin: '0.4rem 0 1.25rem', border: '1px solid rgba(10,22,40,0.35)', borderRadius: 'var(--radius-sm)', font: 'inherit' };
 export default function ClaimForm() {
   const [fields, setFields] = useState({ businessName: '', email: '', website: '', category: '', serviceArea: '' });
   const [status, setStatus] = useState('idle');

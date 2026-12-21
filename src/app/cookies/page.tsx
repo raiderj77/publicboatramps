@@ -11,7 +11,7 @@ const cell = { border: '1px solid rgba(10,22,40,0.15)', padding: '0.6rem 0.8rem'
 
 export default function CookiesPage() {
   return (
-    <article style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: 1.8 }}>
+    <article className="prose-page" style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: 1.8 }}>
       <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--navy)' }}>Cookie Policy</h1>
       <p><strong>Last updated: December 1, 2026</strong></p>
 

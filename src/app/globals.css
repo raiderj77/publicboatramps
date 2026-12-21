@@ -531,3 +531,146 @@ img { max-width: 100%; height: auto; }
   .ramp-detail-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ramp-location-columns { grid-template-columns: minmax(0, 1fr) minmax(170px, 230px); }
 }
+
+/* ============================================
+   DESIGN SYSTEM V2 — 2026 redesign layer
+   One layout language for every public family:
+   home, finder, ramp detail, hubs, advertise,
+   claim, editorial, and policy pages.
+   ============================================ */
+
+/* Interface text uses the UI sans; long prose keeps the serif body font. */
+.btn, .chip, .section-label, .stat-label, .card-meta, .faq-item summary { font-family: var(--font-ui); }
+.btn { border-radius: 8px; text-transform: none; letter-spacing: 0.01em; font-size: 1rem; }
+.btn-navy { background: var(--navy); color: var(--white); box-shadow: 0 4px 16px rgba(10,22,40,0.25); }
+.btn-navy:hover { background: var(--navy-light); color: var(--white); }
+.card { border: 1px solid rgba(10,22,40,0.08); border-radius: 16px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid rgba(26,92,138,0.55);
+  outline-offset: 2px;
+}
+
+/* ---- Page hero (hubs, finder, advertise, claim, editorial, policy) ---- */
+.page-hero {
+  background: linear-gradient(150deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: var(--white);
+  padding: 3.25rem 1.5rem 3rem;
+}
+.page-hero h1 { color: var(--white); font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height: 1.15; margin-bottom: 0.75rem; }
+.page-hero .lead { color: #c3d2e4; font-size: 1.08rem; line-height: 1.7; max-width: 640px; }
+.page-hero .section-label { color: var(--gold-light); }
+.hero-crumb {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;
+  font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600;
+  margin-bottom: 1.25rem; color: #9fb2c8;
+}
+.hero-crumb a { color: var(--gold-light); }
+.page-hero-light {
+  background: var(--white); color: var(--text);
+  border-bottom: 1px solid rgba(10,22,40,0.08);
+  padding: 3.25rem 1.5rem 2.75rem;
+}
+.page-hero-light h1 { color: var(--navy); font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height: 1.15; margin-bottom: 0.75rem; }
+.page-hero-light .lead { color: #4d5c70; font-size: 1.08rem; line-height: 1.7; max-width: 640px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; }
+.hero-stats .hs-num { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--white); line-height: 1; }
+.hero-stats .hs-num.gold { color: var(--gold); }
+.hero-stats .hs-label { font-family: var(--font-ui); font-size: 0.75rem; color: rgba(205,216,232,0.75); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.3rem; }
+
+/* ---- Fact panel (ramp detail: access, hours, fees up top) ---- */
+.fact-panel {
+  background: var(--white);
+  border: 1px solid rgba(10,22,40,0.09);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+.fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem 1.5rem; margin: 0; }
+.fact dt { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--gray); margin-bottom: 0.2rem; }
+.fact dd { font-family: var(--font-ui); font-size: 0.98rem; font-weight: 600; color: var(--navy); line-height: 1.45; overflow-wrap: anywhere; margin: 0; }
+
+/* ---- Forms ---- */
+.form-panel {
+  background: var(--white);
+  border: 1px solid rgba(10,22,40,0.09);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem;
+}
+.form-panel input, .form-panel select, .form-panel textarea { font-family: var(--font-ui); }
+
+/* ---- Empty states ---- */
+.empty-state {
+  background: var(--white);
+  border: 1px dashed rgba(10,22,40,0.25);
+  border-radius: 16px;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+}
+.empty-state h3 { margin-bottom: 0.5rem; }
+.empty-state p { color: #4d5c70; max-width: 460px; margin: 0 auto; line-height: 1.7; }
+
+/* ---- Link cards (hub link lists: cities, water bodies, counties) ---- */
+.link-cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; margin: 0; padding: 0; }
+.link-cards a {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  background: var(--white); border: 1px solid rgba(10,22,40,0.09); border-radius: 10px;
+  padding: 0.8rem 1rem; color: var(--navy);
+  font-family: var(--font-ui); font-weight: 600; font-size: 0.92rem;
+  box-shadow: 0 1px 4px rgba(10,22,40,0.05);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.link-cards a:hover { border-color: var(--gold); text-decoration: none; transform: translateY(-1px); }
+.link-cards a::after { content: '→'; color: var(--gold); font-weight: 700; }
+
+/* ---- Listing rows + filter + pagination (StateRampListing) ---- */
+.listing-filter {
+  background: var(--white);
+  border: 1px solid rgba(10,22,40,0.09);
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(10,22,40,0.05);
+  padding: 0.9rem 1rem;
+}
+.listing-row { border: 1px solid rgba(10,22,40,0.07); }
+.listing-row:hover { box-shadow: 0 6px 18px rgba(10,22,40,0.12); border-color: rgba(201,168,76,0.5); }
+.pager { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 1.5rem; font-family: var(--font-ui); }
+.pager-btn {
+  min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 8px;
+  border: 1.5px solid rgba(10,22,40,0.2); background: var(--white);
+  font-family: var(--font-ui); font-weight: 700; font-size: 0.9rem; color: var(--navy); cursor: pointer;
+}
+.pager-btn:disabled { background: #f0f0f0; color: var(--gray); cursor: default; }
+.pager-status { font-size: 0.9rem; color: var(--gray); }
+
+/* ---- Finder result cards ---- */
+.result-card { border: 1px solid rgba(10,22,40,0.08); border-radius: 16px; }
+
+/* ---- Prose pages (about, contact, and the policy pages) ---- */
+.prose-page { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem 5rem; line-height: 1.8; }
+.prose-page h1 { font-size: clamp(1.9rem, 4vw, 2.4rem); color: var(--navy); margin-bottom: 1rem; }
+.prose-page h2 {
+  font-family: var(--font-display); font-size: 1.35rem; color: var(--navy);
+  margin: 2rem 0 0.6rem; padding-bottom: 0.3rem;
+  border-bottom: 2px solid rgba(201,168,76,0.35);
+}
+.prose-page p { margin-bottom: 1rem; }
+.prose-page ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+.prose-page li { margin-bottom: 0.4rem; }
+
+/* ---- Home hero + search panel ---- */
+.home-hero { padding: 4.5rem 1.5rem 5.5rem !important; }
+.home-search {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 0.6rem;
+  box-shadow: 0 12px 36px rgba(10,22,40,0.3);
+}
+.home-search input { border: none !important; box-shadow: none !important; }
+@media (max-width: 640px) {
+  .home-hero { padding: 3.25rem 1rem 4.25rem !important; }
+  .page-hero, .page-hero-light { padding: 2.5rem 1rem 2.25rem; }
+  .form-panel { padding: 1.1rem; }
+  .fact-panel { padding: 1.1rem 1.1rem; }
+}

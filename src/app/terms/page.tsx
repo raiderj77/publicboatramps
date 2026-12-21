@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <article style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: '1.8' }}>
+    <article className="prose-page" style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: '1.8' }}>
       <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--navy)' }}>
         Terms of Service
       </h1>
@@ -25,7 +25,7 @@ export default function TermsPage() {
         Site.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         1. License and Use
       </h2>
       <p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
         by a source license or applicable law.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         2. Disclaimer of Warranties
       </h2>
       <p>
@@ -46,7 +46,7 @@ export default function TermsPage() {
         relevant facility operators or your state's fish and wildlife agency before visiting.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         3. Limitation of Liability
       </h2>
       <p>
@@ -57,7 +57,7 @@ export default function TermsPage() {
         amount you have paid to access our Site (if any).
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         4. User Conduct
       </h2>
       <p>
@@ -67,7 +67,7 @@ export default function TermsPage() {
         Violation of these terms may result in termination of your access to the Site.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         5. Third-Party Content and Links
       </h2>
       <p>
@@ -76,7 +76,7 @@ export default function TermsPage() {
         by their terms and conditions. Links do not constitute endorsement or sponsorship.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         6. Source Data and Licenses
       </h2>
       <p>
@@ -93,7 +93,7 @@ export default function TermsPage() {
         in the underlying FWC data. Review the linked source terms before reusing source records.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         7. Intellectual Property
       </h2>
       <p>
@@ -103,7 +103,7 @@ export default function TermsPage() {
         endorses this Site.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         8. Assumption of Risk
       </h2>
       <p>
@@ -113,7 +113,7 @@ export default function TermsPage() {
         Always follow posted rules and regulations at boat ramps.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         9. Governing Law
       </h2>
       <p>
@@ -122,7 +122,7 @@ export default function TermsPage() {
         of the courts of the jurisdiction where disputes arise.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         10. Changes to Terms
       </h2>
       <p>
@@ -131,7 +131,7 @@ export default function TermsPage() {
         the updated Terms.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         11. Business Profiles and Paid Advertisements
       </h2>
       <p>
@@ -144,7 +144,7 @@ export default function TermsPage() {
         unlawful, outside the directory's scope, or inconsistent with these Terms.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         12. Severability
       </h2>
       <p>
@@ -152,7 +152,7 @@ export default function TermsPage() {
         severed, and the remaining provisions shall continue in full force and effect.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         13. Contact Us
       </h2>
       <p>

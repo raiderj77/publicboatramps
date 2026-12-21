@@ -22,6 +22,7 @@ type LocationRecord = Record<string, unknown> & {
   watershed?: string | null;
   adminEntity?: string | null;
   isFeeRequired?: string | null;
+  hours?: string | null;
   accessibilityLevel?: string | null;
   isRestroomAccessible?: string | null;
   rampType?: string | null;
@@ -153,17 +154,18 @@ export default async function FindPage({ searchParams }: { searchParams: SearchP
   results = hasCriteria ? results.slice(0, 100) : [];
 
   return (
-    <article style={{ maxWidth: '1120px', margin: '0 auto', padding: '4rem 1.5rem 5rem' }}>
-      <header style={{ maxWidth: '760px', marginBottom: '2rem' }}>
-        <p className="section-label">Ramp Finder</p>
-        <h1 style={{ color: 'var(--navy)', fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3rem)', lineHeight: 1.15, marginBottom: '1rem' }}>
-          Find a public boat ramp
-        </h1>
-        <p style={{ color: '#556', lineHeight: 1.75, margin: 0 }}>
-          Search by ramp name, city, county, ZIP code, water body, or managing agency. Results use source records,
-          not a live inspection. Confirm access, fees, and conditions with the operator before traveling.
-        </p>
-      </header>
+    <>
+      <section className="page-hero">
+        <div className="container">
+          <p className="section-label">Ramp Finder</p>
+          <h1>Find a public boat ramp</h1>
+          <p className="lead">
+            Search by ramp name, city, county, ZIP code, water body, or managing agency. Results use source records,
+            not a live inspection. Confirm access, fees, and conditions with the operator before traveling.
+          </p>
+        </div>
+      </section>
+      <article style={{ maxWidth: '1120px', margin: '0 auto', padding: '3rem 1.5rem 5rem' }}>
 
       <section aria-labelledby="search-form-title">
         <h2 id="search-form-title" style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
@@ -173,6 +175,7 @@ export default async function FindPage({ searchParams }: { searchParams: SearchP
         <form
           action="/find"
           method="get"
+          className="form-panel"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
@@ -290,9 +293,9 @@ export default async function FindPage({ searchParams }: { searchParams: SearchP
           )}
 
           {results.length === 0 ? (
-            <div style={{ padding: '1.5rem', border: '1px solid rgba(10,22,40,0.12)', borderRadius: 'var(--radius)', background: 'var(--cream)' }}>
+            <div className="empty-state">
               <h3 style={{ color: 'var(--navy)', marginTop: 0 }}>No matching source records</h3>
-              <p style={{ color: '#556', marginBottom: 0 }}>
+              <p>
                 Try a broader place name, remove a filter, or increase the location radius.
               </p>
             </div>
@@ -301,7 +304,7 @@ export default async function FindPage({ searchParams }: { searchParams: SearchP
               {results.map((ramp) => {
                 const source = getDataSourceAttribution(ramp.dataSource);
                 return (
-                <article key={`${ramp.stateSlug}:${ramp.slug}`} className="card" style={{ padding: '1.25rem' }}>
+                <article key={`${ramp.stateSlug}:${ramp.slug}`} className="card result-card" style={{ padding: '1.25rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'start', flexWrap: 'wrap' }}>
                     <div style={{ minWidth: 0, flex: '1 1 520px' }}>
                       <p style={{ color: '#596474', fontSize: '0.85rem', margin: '0 0 0.35rem' }}>
@@ -323,6 +326,7 @@ export default async function FindPage({ searchParams }: { searchParams: SearchP
                         {ramp.rampSurface && <span className="chip">{String(ramp.rampSurface)}</span>}
                         {ramp.isFeeRequired === 'No' && <span className="chip">No launch fee recorded</span>}
                         {ramp.isFeeRequired === 'Yes' && <span className="chip">Fee recorded</span>}
+                        {ramp.hours && <span className="chip" style={{ whiteSpace: 'normal' }}>{String(ramp.hours)}</span>}
                         {hasAccessibilityRecord(ramp) && <span className="chip">Accessibility feature recorded</span>}
                       </div>
                     </div>
@@ -361,6 +365,7 @@ export default async function FindPage({ searchParams }: { searchParams: SearchP
           )}
         </section>
       )}
-    </article>
+      </article>
+    </>
   );
 }

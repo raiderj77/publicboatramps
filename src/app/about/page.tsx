@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <article style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: '1.8' }}>
+    <article className="prose-page" style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem 5rem', lineHeight: '1.8' }}>
       <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--navy)' }}>
         About Public Boat Ramps Directory
       </h1>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Our Mission
       </h2>
       <p>
@@ -25,7 +25,7 @@ export default function AboutPage() {
         across the United States.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         How the Directory Works
       </h2>
       <p>
@@ -40,7 +40,7 @@ export default function AboutPage() {
         directly with facility operators or your state's fish and wildlife agency before your visit.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         What We Cover
       </h2>
       <p>
@@ -54,7 +54,7 @@ export default function AboutPage() {
         <li>Other publicly-funded water access programs</li>
       </ul>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Disclaimer
       </h2>
       <p>
@@ -74,7 +74,7 @@ export default function AboutPage() {
         <li>Contacting facility operators directly with specific questions</li>
       </ul>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Safety and Responsibility
       </h2>
       <p>
@@ -84,7 +84,7 @@ export default function AboutPage() {
         seasonal restrictions that may apply to the body of water you're visiting.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Data Sources
       </h2>
       <p>
@@ -123,7 +123,7 @@ export default function AboutPage() {
         conditions must be confirmed with the managing agency.
       </p>
 
-      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: '#003d99' }}>
+      <h2 style={{ fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
         Get in Touch
       </h2>
       <p>

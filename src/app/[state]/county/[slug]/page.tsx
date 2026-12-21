@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 function LinkList({ title, links }: { title: string; links: { href: string; name: string }[] }) {
   if (!links.length) return null;
-  return <section style={{ marginTop: '2.5rem' }}><h2 className="section-title">{title}</h2><ul>{links.map(l => <li key={l.href}><Link href={l.href}>{l.name}</Link></li>)}</ul></section>;
+  return <section style={{ marginTop: '2.5rem' }}><h2 className="section-title">{title}</h2><ul className="link-cards">{links.map(l => <li key={l.href}><Link href={l.href}>{l.name}</Link></li>)}</ul></section>;
 }
 export default async function CountyPage({ params }: Props) {
   const { state, slug } = await params;
@@ -27,14 +27,14 @@ export default async function CountyPage({ params }: Props) {
   const label = `${hub.name} County`;
   const cityCount = new Set(hub.ramps.map(r => r.city).filter(Boolean)).size;
   return <>
-    <section style={{ background: 'var(--navy)', color: 'var(--white)', padding: '4rem 1.5rem' }}>
+    <section className="page-hero" style={{ background: 'var(--navy)', color: 'var(--white)', padding: '4rem 1.5rem' }}>
       <div className="container">
-        <nav aria-label="Breadcrumb"><Link href="/" style={{ color: 'var(--gold)' }}>Home</Link> / <Link href={`/${state}`} style={{ color: 'var(--gold)' }}>{hub.state}</Link> / {label}</nav>
+        <nav className="hero-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href={`/${state}`}>{hub.state}</Link><span aria-hidden="true">/</span><span aria-current="page">{label}</span></nav>
         <p className="section-label" style={{ color: 'var(--gold)' }}>Public Boat Ramps</p>
         <h1 style={{ fontFamily: 'var(--font-display)' }}>Boat Ramps in {label}, {hub.state}</h1>
-        <p>{hub.rampCount} public boat-ramp source records cover {label}. {hub.freeCount} have no launch fee recorded. Records cover {cityCount} cities. {hub.waterBodies.length > 0 && <>Water bodies include {hub.waterBodies.slice(0, 3).map(w => w.name).join(', ')}.</>}</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', marginTop: '2rem' }}>
-          {[[hub.rampCount, 'Ramp records'], [hub.freeCount, 'No launch fee recorded'], [cityCount, 'Cities covered']].map(([count, text]) => <div key={text}><strong style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', color: 'var(--gold)' }}>{count}</strong><div>{text}</div></div>)}
+        <p className="lead">{hub.rampCount} public boat-ramp source records cover {label}. {hub.freeCount} have no launch fee recorded. Records cover {cityCount} cities. {hub.waterBodies.length > 0 && <>Water bodies include {hub.waterBodies.slice(0, 3).map(w => w.name).join(', ')}.</>}</p>
+        <div className="hero-stats">
+          {[[hub.rampCount, 'Ramp records'], [hub.freeCount, 'No launch fee recorded'], [cityCount, 'Cities covered']].map(([count, text]) => <div key={text}><div className="hs-num gold">{count}</div><div className="hs-label">{text}</div></div>)}
         </div>
       </div>
     </section>
@@ -57,7 +57,8 @@ export default async function CountyPage({ params }: Props) {
       <p className="section-label">Full Directory</p><h2 className="section-title">Ramp records in {label}</h2>
       <StateRampListing ramps={hub.ramps} stateSlug={state} />
       {state === 'florida' && slug === 'levy' && (
-        <section aria-labelledby="levy-sponsor-panel" style={{ marginTop: '3rem', background: 'var(--navy)', color: 'var(--white)', borderRadius: '12px', padding: '2.5rem 2rem', textAlign: 'center' }}>
+        <section aria-labelledby="levy-sponsor-panel" style={{ marginTop: '3rem', background: 'var(--navy)', color: 'var(--white)', border: '1px solid rgba(201,168,76,0.45)', borderRadius: '12px', padding: '2.5rem 2rem', textAlign: 'center' }}>
+          <p className="section-label" style={{ color: 'var(--gold-light)', marginBottom: '0.5rem' }}>Sponsor Invitation</p>
           <h2 id="levy-sponsor-panel" style={{ fontFamily: 'var(--font-display)', margin: '0 0 1.25rem', color: 'var(--white)' }}>Run a marine business in Levy County?</h2>
           <Link href="/advertise#partner-options" className="btn btn-gold">View partner options</Link>
         </section>

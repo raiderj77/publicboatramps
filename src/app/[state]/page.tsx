@@ -230,7 +230,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
       }) }} />
 
       {/* ── Hero ── */}
-      <section style={{
+      <section className="page-hero" style={{
         background: 'linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%)',
         padding: '4rem 1.5rem 3.5rem', position: 'relative', overflow: 'hidden',
       }}>
@@ -546,7 +546,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
         const hubs = kind === 'county' ? countyHubs : cityHubs;
         return hubs.length > 0 && <section key={kind} style={{ padding: '3.5rem 1.5rem', background: 'var(--cream)' }}><div className="container">
           <h2 id={`browse-${kind}`} tabIndex={-1} className="section-title" style={{ scrollMarginTop: '6rem' }}>Browse by {kind}</h2>
-          <div className="grid-3">{hubs.map(h => <Link className="card" style={{ padding: '1rem' }} key={h.slug} href={`/${state}/${kind}/${h.slug}`}>{h.name}{kind === 'county' ? ' County' : ''} ({h.rampCount} ramps)</Link>)}</div>
+          <div className="link-cards">{hubs.map(h => <Link key={h.slug} href={`/${state}/${kind}/${h.slug}`}>{h.name}{kind === 'county' ? ' County' : ''} ({h.rampCount} ramps)</Link>)}</div>
         </div></section>;
       })}
 

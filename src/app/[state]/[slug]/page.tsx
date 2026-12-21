@@ -416,14 +416,16 @@ export default async function LocationPage({ params }: { params: Promise<{ state
         ? (formatFeeCurrency(loc.feeAmount) && Number(loc.feeAmount) !== 0 ? `${formatFeeCurrency(loc.feeAmount)} launch fee recorded` : 'Launch fee recorded')
         : null;
 
-  const quickFacts: { label: string; icon: string }[] = [];
-  if (val(loc.rampType)) quickFacts.push({ label: String(loc.rampType), icon: '🚤' });
+  // ── Section 2: Fact panel (access, hours, and fees first) ────────────────
+  const panelFacts: { label: string; value: string }[] = [];
+  if (val(loc.accessType)) panelFacts.push({ label: 'Access', value: formatAccessType(String(loc.accessType)) });
+  if (val(loc.hours)) panelFacts.push({ label: 'Hours (source record)', value: String(loc.hours) });
+  if (feeChip) panelFacts.push({ label: 'Fees', value: feeChip });
   if (val(loc.totalLanes) && Number(loc.totalLanes) > 0)
-    quickFacts.push({ label: `${loc.totalLanes} lane${Number(loc.totalLanes) !== 1 ? 's' : ''}`, icon: '🛣️' });
-  if (val(loc.rampSurface)) quickFacts.push({ label: String(loc.rampSurface), icon: '🪨' });
-  if (feeChip) quickFacts.push({ label: feeChip, icon: feeChip === 'No launch fee recorded' ? '🧾' : '💰' });
-  if (val(loc.waterType)) quickFacts.push({ label: String(loc.waterType), icon: '💧' });
-  if (isAda) quickFacts.push({ label: 'Accessibility feature recorded', icon: '♿' });
+    panelFacts.push({ label: 'Launch lanes', value: String(loc.totalLanes) });
+  if (val(loc.rampSurface)) panelFacts.push({ label: 'Surface', value: String(loc.rampSurface) });
+  if (val(loc.waterType)) panelFacts.push({ label: 'Water', value: String(loc.waterType) });
+  if (isAda) panelFacts.push({ label: 'Accessibility', value: 'Feature recorded' });
 
   // ── Section 4: Ramp Details ───────────────────────────────────────────────
   const leftRows: [string, string][] = [];
@@ -518,34 +520,37 @@ export default async function LocationPage({ params }: { params: Promise<{ state
       }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(placeSchema) }} />
 
-      {/* ── SECTION 1: Hero ─────────────────────────────────────────────────── */}
-      <div
-        style={{ width: '100%', height: '400px', background: 'linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #2d7aa8 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden', borderRadius: '8px' }}
-        aria-label={`Location preview for ${location.name}`}
-      >
-        <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.15 }}>
-          <path d="M0,55 Q25,45 50,55 T100,55 L100,100 L0,100 Z" fill="white" />
-          <path d="M0,65 Q25,55 50,65 T100,65 L100,100 L0,100 Z" fill="white" opacity="0.5" />
-          <path d="M0,75 Q25,65 50,75 T100,75 L100,100 L0,100 Z" fill="white" opacity="0.3" />
-        </svg>
-        <div style={{ position: 'relative', textAlign: 'center', zIndex: 1, padding: '2rem' }}>
-          <div style={{ color: 'var(--gold)', fontSize: '4rem', marginBottom: '0.5rem' }}>⚓</div>
-          <h1 style={{ color: 'white', fontSize: '2rem', fontFamily: 'var(--font-display)', marginBottom: '0.5rem' }}>{location.name}</h1>
-          <p style={{ color: 'var(--cream)', fontSize: '1.1rem' }}>{location.city ? `${location.city}, ` : ''}{location.state}</p>
+      {/* ── SECTION 1: Page hero ────────────────────────────────────────────── */}
+      <section className="page-hero" style={{ paddingBottom: '5rem' }}>
+        <div className="container">
+          <nav className="hero-crumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span>
+            <Link href={`/${state}`}>{stateName}</Link><span aria-hidden="true">/</span>
+            <span aria-current="page">{location.name}</span>
+          </nav>
+          <p className="section-label">Public Boat Ramp Record</p>
+          <h1>{location.name}</h1>
+          <p className="lead">
+            {location.city ? `${location.city}, ` : ''}{location.state}
+            {val(loc.waterBodyName) ? ` · Access to ${String(loc.waterBodyName)}` : ''}
+          </p>
         </div>
-      </div>
+      </section>
 
-      {/* ── SECTION 2: Quick Facts strip ────────────────────────────────────── */}
-      {quickFacts.length > 0 && (
-        <section style={{ background: 'var(--navy)', borderBottom: '2px solid var(--gold)' }}>
-          <div className="container" style={{ padding: '0.875rem 1.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
-            {quickFacts.map(({ label, icon }) => (
-              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '2rem', padding: '0.35rem 0.85rem', fontSize: '0.825rem', color: 'var(--cream)', maxWidth: '100%', overflowWrap: 'anywhere' }}>
-                <span aria-hidden>{icon}</span>{label}
-              </span>
-            ))}
+      {/* ── SECTION 2: Fact panel (access, hours, and fees first) ──────────── */}
+      {panelFacts.length > 0 && (
+        <div className="container" style={{ maxWidth: '860px' }}>
+          <div className="fact-panel" style={{ marginTop: '-3.25rem' }}>
+            <dl className="fact-grid">
+              {panelFacts.map(({ label, value }) => (
+                <div key={label} className="fact">
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </section>
+        </div>
       )}
 
       {/* ── Sections 3–7: Main content ──────────────────────────────────────── */}
