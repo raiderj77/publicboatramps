@@ -74,17 +74,17 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
     };
   }
   const stateName = getStateName(state);
-  const preview = getRampPreview(location);
   const loc = location as Record<string, any>;
   const where = location.city ? `${location.city}, ${stateName}` : stateName;
   const titleParts: string[] = [];
-  if (loc.hours) titleParts.push('Hours');
+  const feeCorrection = getFeeCorrection(slug);
+  if (feeCorrection?.postedHours || loc.hours) titleParts.push('Hours');
   if (loc.isFeeRequired) titleParts.push('Fees');
   titleParts.push('Ramp Details');
   const rampTitle = `${location.name} in ${where} | ${titleParts.join(', ')}`;
   const descBits: string[] = [`${location.name} in ${where}.`];
-  if (loc.hours) descBits.push(`Hours: ${String(loc.hours)}.`);
-  const feeCorrection = getFeeCorrection(slug);
+  if (feeCorrection?.postedHours) descBits.push(`Operator-posted hours: ${feeCorrection.postedHours}.`);
+  else if (loc.hours) descBits.push(`Hours: ${String(loc.hours)}.`);
   if (feeCorrection) descBits.push(feeCorrection.metaBit);
   else if (loc.isFeeRequired === 'No') descBits.push('No launch fee recorded.');
   else if (loc.isFeeRequired === 'Yes') descBits.push(Number(loc.feeAmount) > 0 ? `Launch fee $${Number(loc.feeAmount)} recorded.` : 'Launch fee recorded.');
@@ -386,9 +386,13 @@ export default async function LocationPage({ params }: { params: Promise<{ state
 
   const loc = location as Loc;
   const feeCorrection = getFeeCorrection(slug);
-  const displayDescription = feeCorrection && val(location.description)
-    ? String(location.description).replace(feeCorrection.descriptionFrom, feeCorrection.descriptionTo)
-    : location.description;
+  let displayDescription = location.description;
+  if (feeCorrection && val(displayDescription)) {
+    displayDescription = String(displayDescription).replace(feeCorrection.descriptionFrom, feeCorrection.descriptionTo);
+    if (feeCorrection.postedHours && val(loc.hours)) {
+      displayDescription = displayDescription.replace(`Source-record hours: ${String(loc.hours)}.`, `Operator-posted hours: ${feeCorrection.postedHours}.`);
+    }
+  }
   const related = locations
     .filter((candidate) => candidate.stateSlug === state && candidate.slug !== slug && isIndexable(candidate))
     .sort((a, b) => {
@@ -419,7 +423,8 @@ export default async function LocationPage({ params }: { params: Promise<{ state
   // ── Section 2: Fact panel (access, hours, and fees first) ────────────────
   const panelFacts: { label: string; value: string }[] = [];
   if (val(loc.accessType)) panelFacts.push({ label: 'Access', value: formatAccessType(String(loc.accessType)) });
-  if (val(loc.hours)) panelFacts.push({ label: 'Hours (source record)', value: String(loc.hours) });
+  if (feeCorrection?.postedHours) panelFacts.push({ label: 'Hours (operator posted)', value: feeCorrection.postedHours });
+  else if (val(loc.hours)) panelFacts.push({ label: 'Hours (source record)', value: String(loc.hours) });
   if (feeChip) panelFacts.push({ label: 'Fees', value: feeChip });
   if (val(loc.totalLanes) && Number(loc.totalLanes) > 0)
     panelFacts.push({ label: 'Launch lanes', value: String(loc.totalLanes) });
@@ -437,7 +442,8 @@ export default async function LocationPage({ params }: { params: Promise<{ state
   if (val(loc.doubleLanes)) leftRows.push(['Double Lanes', String(loc.doubleLanes)]);
   if (val(loc.totalLanes)) leftRows.push(['Total Lanes', String(loc.totalLanes)]);
   if (val(loc.dockType)) leftRows.push(['Dock', String(loc.dockType)]);
-  if (val(loc.hours)) leftRows.push(['Source-record Hours', String(loc.hours)]);
+  if (feeCorrection?.postedHours) leftRows.push(['Operator-posted Hours', feeCorrection.postedHours]);
+  else if (val(loc.hours)) leftRows.push(['Source-record Hours', String(loc.hours)]);
 
   const rightRows: [string, string][] = [];
   if (val(loc.trailerSpaces) && Number(loc.trailerSpaces) > 0)
@@ -498,7 +504,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
     '@type': 'Place',
     additionalType: 'https://www.wikidata.org/wiki/Q1361425',
     name: location.name,
-    description: getRampPreview(location),
+    description: [getRampPreview(location), feeCorrection?.metaBit, feeCorrection?.postedHours ? `Operator-posted hours: ${feeCorrection.postedHours}.` : null].filter(Boolean).join(' '),
     address: addressObj,
   };
   if (source.allowsCoordinateDirections) {
