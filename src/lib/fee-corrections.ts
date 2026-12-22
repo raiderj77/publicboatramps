@@ -9,6 +9,8 @@
 export type FeeCorrection = {
   /** Short label for the quick-facts chip. */
   chip: string;
+  /** Hours posted by the operator when they supersede the snapshot. */
+  postedHours?: string;
   /** Fee sentence used in the search/share description. */
   metaBit: string;
   /** Replacement rows for the fee table. */
@@ -83,10 +85,62 @@ const LONG_POINT: FeeCorrection = {
     'Brevard County posts a $6.02 daily launch fee at this ramp (annual launch pass $74.96) and lists a separate parking pass; the ramp lot is day-use only and trailers cannot stay overnight.',
 };
 
+export const LEVY_FEE_SOURCES = {
+  cedarKey: 'https://www.cityofcedarkey.org/353/Marina-Launch-Passes',
+  yachtBasin: 'https://www.yankeetownfl.org/?DE=8BA53EE1-F2D8-4511-9A85-18792DE9C3E1&SEC=5D4F5275-C404-4F83-8F1C-5216B4213117',
+  riverside: 'https://yankeetowncampground.com/deep-water-boat-ramp/',
+};
+
+const CEDAR_KEY_MARINA: FeeCorrection = {
+  chip: '$20 cash or $21 by card per day',
+  metaBit: 'The City of Cedar Key posts a $20 cash or $21 card daily launch pass.',
+  feeRows: [
+    ['City daily launch pass', '$20 cash or $21 by card'],
+    ['Buy at', 'Marina kiosk by the restrooms at the end of Dock Street'],
+  ],
+  note: 'City of Cedar Key rates checked December 21, 2026. The older FWC inventory recorded $15 at this ramp. These city marina rules do not establish the fee at county-operated Cedar Key No. 4.',
+  sourceUrl: LEVY_FEE_SOURCES.cedarKey,
+  sourceLabel: 'City of Cedar Key marina launch passes',
+  descriptionFrom: 'The source record marks a launch fee as required ($15.00); the recorded collection method is parking meter.',
+  descriptionTo: 'The City of Cedar Key posts a $20 cash or $21 card daily launch pass, available at the marina kiosk.',
+};
+
+const YANKEETOWN_YACHT_BASIN: FeeCorrection = {
+  chip: '$10 per launch',
+  metaBit: 'The Town of Yankeetown posts a $10 fee per launch.',
+  feeRows: [['Town daily fee', '$10 per launch']],
+  note: 'Town of Yankeetown rates checked December 21, 2026. The older FWC inventory recorded $5 at this ramp.',
+  sourceUrl: LEVY_FEE_SOURCES.yachtBasin,
+  sourceLabel: 'Town of Yankeetown Yacht Basin ramp fees',
+  descriptionFrom: 'The source record marks a launch fee as required ($5.00).',
+  descriptionTo: 'The Town of Yankeetown posts a $10 fee per launch at Yacht Basin Park.',
+};
+
+// The FWC entry and the operator identify the concrete public ramp at the
+// same 6621 Riverside Drive property. Keep the FWC name and slug intact.
+const RIVERSIDE_MARINA: FeeCorrection = {
+  chip: '$10 per launch',
+  postedHours: 'Sunrise to sunset daily',
+  metaBit: 'Old Florida RV Resort & Yacht Club posts $10 per launch.',
+  feeRows: [
+    ['Operator launch fee', '$10 per use'],
+    ['Pay at', 'Office or store before launching'],
+  ],
+  note: 'Old Florida RV Resort & Yacht Club rates and hours checked December 21, 2026. The older FWC inventory identifies the ramp as B’s Marina & Campground and recorded $3, a drop box, and 24-hour access. Use the operator’s posted hours and payment instructions instead.',
+  sourceUrl: LEVY_FEE_SOURCES.riverside,
+  sourceLabel: 'Old Florida RV Resort & Yacht Club ramp hours and fee',
+  descriptionFrom: 'The source record marks a launch fee as required ($3.00); the recorded collection method is drop box.',
+  descriptionTo: 'The operator at 6621 Riverside Drive, Old Florida RV Resort & Yacht Club, posts $10 per use, payable at the office or store before launching.',
+};
+
 export const feeCorrections: Record<string, FeeCorrection> = {
   'jim-barry-light-harbor-park-west-palm-beach': PALM_BEACH_COUNTY,
   'phil-foster-park-boat-ramp-west-palm-beach': PALM_BEACH_COUNTY,
   'long-point-park-campground-melbourne-beach': LONG_POINT,
+  'cedar-key-marina-basin-side-boat-ramp-cedar-key': CEDAR_KEY_MARINA,
+  'cedar-key-marina-gulf-side-boat-ramp-cedar-key': CEDAR_KEY_MARINA,
+  'yankeetown-yacht-basin-park-yankeetown': YANKEETOWN_YACHT_BASIN,
+  'b-s-marina-campground-yankeetown': RIVERSIDE_MARINA,
 };
 
 export function getFeeCorrection(slug: string): FeeCorrection | undefined {
