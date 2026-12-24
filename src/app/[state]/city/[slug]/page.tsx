@@ -36,7 +36,7 @@ export default async function CityPage({ params }: Props) {
         </div>
       </div>
     </section>
-    <section style={{ padding: '3.5rem 1.5rem', background: 'var(--cream)' }}><div className="container">
+    <section style={{ padding: '3.5rem 1.5rem', background: 'var(--canvas)' }}><div className="container">
       <p className="section-label">Full Directory</p><h2 className="section-title">Ramp records in {label}</h2>
       <StateRampListing ramps={hub.ramps} stateSlug={state} />
       {hub.county && <p><Link href={`/${state}/county/${hub.county.countySlug}`}>Browse {hub.county.name} County</Link></p>}
