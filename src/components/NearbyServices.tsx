@@ -118,7 +118,7 @@ export default function NearbyServices({ state, county, city }: Props) {
     <section
       aria-labelledby="nearby-services-title"
       style={{
-        background: 'var(--cream)',
+        background: 'var(--canvas)',
         borderTop: '1px solid rgba(10,22,40,0.08)',
         padding: '3.5rem 1.5rem',
       }}

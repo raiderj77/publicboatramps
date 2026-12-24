@@ -53,7 +53,7 @@ export default async function CountyPage({ params }: Props) {
         </div>
       </section>
     )}
-    <section style={{ padding: '3.5rem 1.5rem', background: 'var(--cream)' }}><div className="container">
+    <section style={{ padding: '3.5rem 1.5rem', background: 'var(--canvas)' }}><div className="container">
       <p className="section-label">Full Directory</p><h2 className="section-title">Ramp records in {label}</h2>
       <StateRampListing ramps={hub.ramps} stateSlug={state} />
       {state === 'florida' && slug === 'levy' && (

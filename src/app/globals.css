@@ -10,6 +10,7 @@
   --gold-light: #e8c97a;
   --gold-pale:  #f5efd3;
   --cream:      #f4f0e6;
+  --canvas:     #f4f8fb;
   --white:      #ffffff;
   --ocean:      #1a5c8a;
   --seafoam:    #2a8a78;
@@ -26,7 +27,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-body { background: var(--cream); color: var(--text); font-family: var(--font-body); line-height: 1.7; }
+body { background: var(--canvas); color: var(--text); font-family: var(--font-body); line-height: 1.7; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); line-height: 1.2; color: var(--navy); }
 a { color: var(--ocean); text-decoration: none; }
 a:hover { text-decoration: underline; }

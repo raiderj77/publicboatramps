@@ -735,7 +735,7 @@ export default async function LocationPage({ params }: { params: Promise<{ state
 
       {/* ── More Ramps in [State] ────────────────────────────────────────────── */}
       {related.length > 0 && (
-        <section style={{ background: 'var(--cream)', borderTop: '1px solid rgba(10,22,40,0.06)', padding: '4rem 1.5rem' }}>
+        <section style={{ background: 'var(--canvas)', borderTop: '1px solid rgba(10,22,40,0.06)', padding: '4rem 1.5rem' }}>
           <div className="container">
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', color: 'var(--navy)', marginBottom: '2rem' }}>Nearby Ramps in {stateName}</h2>
             <div className="grid-3">

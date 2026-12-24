@@ -88,7 +88,7 @@ export default function Home() {
 
         {/* Wave SVG */}
         <svg aria-hidden viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', display: 'block' }} preserveAspectRatio="none">
-          <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="var(--cream)" />
+          <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="var(--canvas)" />
         </svg>
       </section>
 
@@ -220,7 +220,7 @@ export default function Home() {
       </section>
 
       {/* ── GEO Content ── */}
-      <section style={{ background: 'var(--cream)', borderTop: '1px solid rgba(10,22,40,0.06)', padding: '5rem 1.5rem' }}>
+      <section style={{ background: 'var(--canvas)', borderTop: '1px solid rgba(10,22,40,0.06)', padding: '5rem 1.5rem' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
           <article>
 
@@ -283,7 +283,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQ ── */}
-      <section style={{ background: 'var(--cream)', borderTop: '1px solid rgba(10,22,40,0.06)', padding: '5rem 1.5rem' }}>
+      <section style={{ background: 'var(--canvas)', borderTop: '1px solid rgba(10,22,40,0.06)', padding: '5rem 1.5rem' }}>
         <div className="container" style={{ maxWidth: '800px' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <p className="section-label">Common Questions</p>
@@ -327,7 +327,7 @@ export default function Home() {
       </section>
 
       {/* ── Local business pilot ── */}
-      <section style={{ background: 'var(--cream)', borderTop: '1px solid rgba(10,22,40,0.06)', padding: '4rem 1.5rem' }}>
+      <section style={{ background: 'var(--canvas)', borderTop: '1px solid rgba(10,22,40,0.06)', padding: '4rem 1.5rem' }}>
         <div className="container" style={{ maxWidth: '860px', textAlign: 'center' }}>
           <p className="section-label">For Marine Businesses</p>
           <h2 className="section-title">Reach boaters while they plan a launch</h2>

@@ -307,7 +307,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
         <svg aria-hidden viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg"
           style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', display: 'block' }}
           preserveAspectRatio="none">
-          <path d="M0,20 C360,40 1080,0 1440,20 L1440,40 L0,40 Z" fill="var(--cream)" />
+          <path d="M0,20 C360,40 1080,0 1440,20 L1440,40 L0,40 Z" fill="var(--canvas)" />
         </svg>
       </section>
 
@@ -421,7 +421,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
 
       {/* ── Water body section ── */}
       {showWaterBodies && (
-        <section style={{ padding: '3.5rem 1.5rem', background: 'var(--cream)' }}>
+        <section style={{ padding: '3.5rem 1.5rem', background: 'var(--canvas)' }}>
           <div className="container">
             <p className="section-label">Browse by Water Body</p>
             <h2 className="section-title">Water Bodies in {stateName}</h2>
@@ -462,7 +462,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
 
       {/* ── Top ramps ── */}
       {showTopRamps && (
-        <section style={{ padding: '3.5rem 1.5rem', background: sig.hasFwcData ? 'var(--white)' : 'var(--cream)' }}>
+        <section style={{ padding: '3.5rem 1.5rem', background: sig.hasFwcData ? 'var(--white)' : 'var(--canvas)' }}>
           <div className="container">
             <p className="section-label">Featured Records</p>
             <h2 className="section-title">Selected Ramp Records in {stateName}</h2>
@@ -520,7 +520,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
       )}
 
       {/* ── Full listing ── */}
-      <section style={{ padding: '3.5rem 1.5rem', background: sig.hasFwcData ? 'var(--cream)' : 'var(--white)' }}>
+      <section style={{ padding: '3.5rem 1.5rem', background: sig.hasFwcData ? 'var(--canvas)' : 'var(--white)' }}>
         <div className="container">
           <p className="section-label">Full Directory</p>
           <h2 className="section-title">
@@ -544,7 +544,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
       </section>
       {(['county', 'city'] as const).map(kind => {
         const hubs = kind === 'county' ? countyHubs : cityHubs;
-        return hubs.length > 0 && <section key={kind} style={{ padding: '3.5rem 1.5rem', background: 'var(--cream)' }}><div className="container">
+        return hubs.length > 0 && <section key={kind} style={{ padding: '3.5rem 1.5rem', background: 'var(--canvas)' }}><div className="container">
           <h2 id={`browse-${kind}`} tabIndex={-1} className="section-title" style={{ scrollMarginTop: '6rem' }}>Browse by {kind}</h2>
           <div className="link-cards">{hubs.map(h => <Link key={h.slug} href={`/${state}/${kind}/${h.slug}`}>{h.name}{kind === 'county' ? ' County' : ''} ({h.rampCount} ramps)</Link>)}</div>
         </div></section>;

@@ -317,7 +317,7 @@ export default async function WaterBodyPage(
         <svg aria-hidden="true" viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg"
           style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', display: 'block' }}
           preserveAspectRatio="none">
-          <path d="M0,20 C360,40 1080,0 1440,20 L1440,40 L0,40 Z" fill="var(--cream)" />
+          <path d="M0,20 C360,40 1080,0 1440,20 L1440,40 L0,40 Z" fill="var(--canvas)" />
         </svg>
       </section>
 
@@ -348,7 +348,7 @@ export default async function WaterBodyPage(
       )}
 
       {/* Full ramp listing */}
-      <section style={{ padding: '3.5rem 1.5rem', background: 'var(--cream)' }}>
+      <section style={{ padding: '3.5rem 1.5rem', background: 'var(--canvas)' }}>
         <div className="container">
           <p className="section-label">All Ramps</p>
           <h2 className="section-title">Launch Sites on {waterBodyName}</h2>
